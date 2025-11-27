@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elevare - Tecnologia Estética | IARA Assistente Inteligente</title>
+    <meta name="description" content="Elevare - Automação inteligente para esteticistas. IARA atende clientes 24h, agenda consultas e libera seu tempo para cuidar do que importa.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Animation Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    
+    <!-- Shader Background -->
+    <script src="shader-background.js"></script>
+    
+    <!-- Pricing Modal -->
+    <script src="modal-pricing.js"></script>
+    
+    <!-- Main JavaScript for interactions -->
+    <script src="main.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'main': ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Arial', 'sans-serif'],
+                    },
+                    colors: {
+                        'brand-primary': '#667eea',
+                        'brand-secondary': '#764ba2',
+                        'brand-lavender': '#C7D2FF',
+                        'brand-mint': '#dff7ef',
+                        'brand-dark': '#111827',
+                        'brand-text': '#4b5563',
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.6s ease-out forwards',
+                        'float': 'float 3s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        .brand-gradient {
+            background: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));
+        }
+        
+        .text-brand {
+            color: var(--brand-primary);
+        }
+        
+        .bg-brand-gradient {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .animate-fade-in-up {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+        
+        @keyframes fadeInUp {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        
+        .glass-effect {
+            backdrop-filter: blur(15px) saturate(180%);
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .hover-lift {
+            transition: all 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .pulse-dot {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+        
+        .scroll-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        section, nav, footer {
+            position: relative;
+            z-index: 1;
+        }
+    </style>
+</head>
+
+<body class="font-main bg-gray-50 text-gray-900 antialiased">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-effect border-b border-gray-100 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-3 group cursor-pointer">
+                    <div class="w-10 h-10 rounded-xl bg-brand-gradient flex items-center justify-center text-white font-bold text-xl shadow-md group-hover:shadow-lg transition-all duration-300">
+                        E
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-bold text-xl tracking-tight text-gray-900 leading-none">Elevare</span>
+                        <span class="text-[10px] font-medium text-brand-primary tracking-wider uppercase mt-0.5">Tecnologia Estética</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#beneficios" class="text-sm font-medium text-gray-500 hover:text-brand-primary transition-colors">
+                        Benefícios
+                    </a>
+                    <a href="#planos" class="text-sm font-medium text-gray-500 hover:text-brand-primary transition-colors">
+                        Planos
+                    </a>
+                    <button class="bg-brand-gradient text-white px-6 py-2.5 rounded-full font-medium shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300">
+                        Começar Grátis
+                    </button>
+                </div>
+
+                <!-- Mobile Toggle -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-toggle" class="p-2 text-gray-600">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-gray-100 p-4 space-y-4 shadow-lg">
+            <a href="#beneficios" class="block text-base font-medium text-gray-600 py-2">Benefícios</a>
+            <a href="#planos" class="block text-base font-medium text-gray-600 py-2">Planos</a>
+            <button class="w-full bg-brand-gradient text-white py-2.5 rounded-full font-medium">
+                Começar Grátis
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden pt-32 pb-40 px-4 sm:px-6 lg:px-8">
+        <!-- Decorative Background Blur -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-brand-lavender/20 rounded-full blur-[100px] -z-10 pointer-events-none"></div>
+
+        <div class="max-w-4xl mx-auto text-center">
+            <!-- Badge -->
+            <div class="inline-flex items-center gap-2 mb-8 px-4 py-1.5 bg-white rounded-full shadow-sm border border-gray-100 animate-fade-in-up">
+                <span class="flex h-2 w-2 rounded-full bg-brand-primary pulse-dot"></span>
+                <span class="text-xs font-semibold text-gray-600 tracking-wide uppercase">Tecnologia para Esteticistas</span>
+            </div>
+            
+            <!-- Headline -->
+            <h1 class="text-5xl sm:text-6xl md:text-7xl font-bold text-brand-dark mb-8 leading-[1.1] tracking-tighter">
+                Liberte seu tempo, <br/>
+                <span class="text-gradient">sua agenda</span> e sua mente.
+            </h1>
+            
+            <!-- Subheadline -->
+            <p class="text-xl sm:text-2xl text-brand-text mb-10 max-w-2xl mx-auto leading-relaxed font-light">
+                <span class="font-semibold text-brand-dark">Ela assume o digital.</span> Você assume o seu propósito.
+            </p>
+
+            <p class="text-base sm:text-lg text-gray-600 mb-12 max-w-2xl mx-auto leading-relaxed">
+                Um sistema preciso, elegante e inteligente que conversa com sua cliente como você gostaria: com paciência, clareza e cuidado.
+            </p>
+
+            <!-- Lead Capture Form -->
+            <form id="lead-capture-form" class="flex flex-col sm:flex-row gap-4 justify-center mb-16">
+                <input type="email" id="lead-email" name="email" placeholder="Seu melhor e-mail para começar" required class="w-full sm:w-80 px-6 py-4 rounded-full border border-gray-300 text-lg focus:ring-brand-primary focus:border-brand-primary transition-all duration-300 shadow-md hover-lift">
+                <button type="submit" class="bg-brand-gradient text-white px-8 py-4 rounded-full font-medium shadow-2xl shadow-brand-primary/30 hover:-translate-y-1 transition-all duration-300 text-lg hover-lift">
+                    Ative seus 15 dias grátis
+                    <i data-lucide="arrow-right" class="ml-2 w-5 h-5 inline"></i>
+                </button>
+                <button type="button" class="border border-brand-lavender text-brand-primary px-8 py-4 rounded-full font-medium hover:bg-gray-50 transition-all duration-300 text-lg bg-white hover-lift" onclick="window.pricingModal.open()">
+                    Conhecer IARA
+                </button>
+            </form>
+
+            <div class="grid grid-cols-3 gap-8 max-w-3xl mx-auto border-t border-gray-100 pt-10">
+                <div class="text-center">
+                    <div class="text-3xl sm:text-4xl font-bold text-brand-dark tracking-tight">94%</div>
+                    <p class="text-sm text-gray-600 font-medium mt-1">Mais agendamentos</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl sm:text-4xl font-bold text-brand-dark tracking-tight">87%</div>
+                    <p class="text-sm text-gray-600 font-medium mt-1">Menos tempo no WhatsApp</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl sm:text-4xl font-bold text-brand-dark tracking-tight">91%</div>
+                    <p class="text-sm text-gray-600 font-medium mt-1">Menos erros manuais</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- O Que Elevare Faz -->
+    <section class="py-24 px-4 sm:px-6 lg:px-8 bg-white border-y border-gray-100">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-3xl sm:text-4xl font-bold text-brand-dark mb-4 tracking-tight">O que Elevare faz</h2>
+                <p class="text-lg text-gray-600">Automação inteligente que trabalha 24h por você</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-4">
+                <div class="flex items-center gap-4 p-5 rounded-2xl bg-gray-50 border border-transparent hover:border-brand-lavender hover:bg-white hover:shadow-md transition-all duration-300 group hover-lift scroll-reveal">
+                    <div class="w-8 h-8 rounded-full bg-brand-mint flex items-center justify-center flex-shrink-0 group-hover:bg-brand-primary transition-colors">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-primary group-hover:text-white transition-colors"></i>
+                    </div>
+                    <p class="text-gray-700 font-medium group-hover:text-brand-dark">Responde todas as mensagens</p>
+                </div>
+                <div class="flex items-center gap-4 p-5 rounded-2xl bg-gray-50 border border-transparent hover:border-brand-lavender hover:bg-white hover:shadow-md transition-all duration-300 group hover-lift scroll-reveal">
+                    <div class="w-8 h-8 rounded-full bg-brand-mint flex items-center justify-center flex-shrink-0 group-hover:bg-brand-primary transition-colors">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-primary group-hover:text-white transition-colors"></i>
+                    </div>
+                    <p class="text-gray-700 font-medium group-hover:text-brand-dark">Envia valores e orientações com precisão</p>
+                </div>
+                <div class="flex items-center gap-4 p-5 rounded-2xl bg-gray-50 border border-transparent hover:border-brand-lavender hover:bg-white hover:shadow-md transition-all duration-300 group hover-lift scroll-reveal">
+                    <div class="w-8 h-8 rounded-full bg-brand-mint flex items-center justify-center flex-shrink-0 group-hover:bg-brand-primary transition-colors">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-primary group-hover:text-white transition-colors"></i>
+                    </div>
+                    <p class="text-gray-700 font-medium group-hover:text-brand-dark">Tira dúvidas sem te chamar</p>
+                </div>
+                <div class="flex items-center gap-4 p-5 rounded-2xl bg-gray-50 border border-transparent hover:border-brand-lavender hover:bg-white hover:shadow-md transition-all duration-300 group hover-lift scroll-reveal">
+                    <div class="w-8 h-8 rounded-full bg-brand-mint flex items-center justify-center flex-shrink-0 group-hover:bg-brand-primary transition-colors">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-primary group-hover:text-white transition-colors"></i>
+                    </div>
+                    <p class="text-gray-700 font-medium group-hover:text-brand-dark">Cadastra a cliente automaticamente</p>
+                </div>
+                <div class="flex items-center gap-4 p-5 rounded-2xl bg-gray-50 border border-transparent hover:border-brand-lavender hover:bg-white hover:shadow-md transition-all duration-300 group hover-lift scroll-reveal">
+                    <div class="w-8 h-8 rounded-full bg-brand-mint flex items-center justify-center flex-shrink-0 group-hover:bg-brand-primary transition-colors">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-primary group-hover:text-white transition-colors"></i>
+                    </div>
+                    <p class="text-gray-700 font-medium group-hover:text-brand-dark">Diferencia curiosidade de interesse real</p>
+                </div>
+                <div class="flex items-center gap-4 p-5 rounded-2xl bg-gray-50 border border-transparent hover:border-brand-lavender hover:bg-white hover:shadow-md transition-all duration-300 group hover-lift scroll-reveal">
+                    <div class="w-8 h-8 rounded-full bg-brand-mint flex items-center justify-center flex-shrink-0 group-hover:bg-brand-primary transition-colors">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-primary group-hover:text-white transition-colors"></i>
+                    </div>
+                    <p class="text-gray-700 font-medium group-hover:text-brand-dark">Conduz para o agendamento</p>
+                </div>
+                <div class="flex items-center gap-4 p-5 rounded-2xl bg-gray-50 border border-transparent hover:border-brand-lavender hover:bg-white hover:shadow-md transition-all duration-300 group hover-lift scroll-reveal">
+                    <div class="w-8 h-8 rounded-full bg-brand-mint flex items-center justify-center flex-shrink-0 group-hover:bg-brand-primary transition-colors">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-primary group-hover:text-white transition-colors"></i>
+                    </div>
+                    <p class="text-gray-700 font-medium group-hover:text-brand-dark">Confirma agendamentos</p>
+                </div>
+                <div class="flex items-center gap-4 p-5 rounded-2xl bg-gray-50 border border-transparent hover:border-brand-lavender hover:bg-white hover:shadow-md transition-all duration-300 group hover-lift scroll-reveal">
+                    <div class="w-8 h-8 rounded-full bg-brand-mint flex items-center justify-center flex-shrink-0 group-hover:bg-brand-primary transition-colors">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-primary group-hover:text-white transition-colors"></i>
+                    </div>
+                    <p class="text-gray-700 font-medium group-hover:text-brand-dark">Envia lembretes automáticos</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- IARA Section -->
+    <section id="iara" class="py-24 px-4 sm:px-6 lg:px-8 bg-gray-50">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+            <div class="scroll-reveal">
+                <div class="inline-flex items-center gap-2 mb-4 px-4 py-1.5 bg-brand-mint rounded-full shadow-sm border border-brand-lavender">
+                    <span class="text-xs font-semibold text-brand-primary tracking-wide uppercase">Conheça IARA</span>
+                </div>
+                <h2 class="text-4xl sm:text-5xl font-bold text-brand-dark mb-6 tracking-tight leading-tight">
+                    IARA: A Assistente Inteligente que sua clínica precisa.
+                </h2>
+                <p class="text-lg text-gray-600 mb-8">
+                    IARA é mais que um chatbot. É uma inteligência artificial treinada com milhares de interações do setor de estética. Ela entende a intenção da cliente, responde a objeções e conduz a conversa para o agendamento, tudo isso com a voz e o cuidado da sua marca.
+                </p>
+                
+                <ul class="space-y-4 mb-10">
+                    <li class="flex items-start gap-3">
+                        <i data-lucide="zap" class="w-6 h-6 text-brand-primary flex-shrink-0 mt-1"></i>
+                        <div>
+                            <p class="font-semibold text-brand-dark">Atendimento 24/7</p>
+                            <p class="text-gray-600 text-sm">Nunca mais perca um lead por não responder a tempo.</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i data-lucide="calendar-check" class="w-6 h-6 text-brand-primary flex-shrink-0 mt-1"></i>
+                        <div>
+                            <p class="font-semibold text-brand-dark">Agenda Inteligente</p>
+                            <p class="text-gray-600 text-sm">Integra-se à sua agenda e marca horários sem conflitos.</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i data-lucide="trending-up" class="w-6 h-6 text-brand-primary flex-shrink-0 mt-1"></i>
+                        <div>
+                            <p class="font-semibold text-brand-dark">Aumento de Conversão</p>
+                            <p class="text-gray-600 text-sm">Funis de vendas automatizados que transformam curiosos em clientes.</p>
+                        </div>
+                    </li>
+                </ul>
+                
+                <button class="bg-brand-gradient text-white px-8 py-3 rounded-full font-medium shadow-lg hover:-translate-y-0.5 transition-all duration-300 hover-lift">
+                    Ver IARA em Ação
+                    <i data-lucide="play-circle" class="ml-2 w-5 h-5 inline"></i>
+                </button>
+            </div>
+            
+            <div class="relative scroll-reveal">
+                <!-- Placeholder for IARA image/mockup -->
+                <div class="w-full h-96 bg-gray-200 rounded-3xl shadow-2xl flex items-center justify-center overflow-hidden">
+                    <img src="https://via.placeholder.com/600x400?text=IARA+Mockup" alt="IARA Assistente Inteligente" class="object-cover w-full h-full">
+                </div>
+                <div class="absolute -bottom-10 -left-10 p-4 bg-white rounded-xl shadow-xl glass-effect floating">
+                    <p class="text-sm font-medium text-brand-dark">"Olá, qual o valor do procedimento?"</p>
+                    <p class="text-xs text-gray-500 mt-1">Cliente</p>
+                </div>
+                <div class="absolute top-10 -right-10 p-4 bg-brand-mint rounded-xl shadow-xl glass-effect floating" style="animation-delay: 0.5s;">
+                    <p class="text-sm font-medium text-brand-dark">"Olá! Para qual região você gostaria de agendar?"</p>
+                    <p class="text-xs text-brand-primary mt-1">IARA</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefícios Section -->
+    <section id="beneficios" class="py-24 px-4 sm:px-6 lg:px-8 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl sm:text-5xl font-bold text-brand-dark mb-4 tracking-tight">Benefícios Reais para Sua Clínica</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Foque no atendimento de excelência. Deixe a Elevare cuidar da burocracia e do digital.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="p-8 bg-gray-50 rounded-3xl shadow-lg border border-gray-100 hover-lift scroll-reveal">
+                    <i data-lucide="clock" class="w-8 h-8 text-brand-primary mb-4"></i>
+                    <h3 class="text-xl font-bold text-brand-dark mb-3">Economia de Tempo</h3>
+                    <p class="text-gray-600">Recupere até 4 horas por dia que você gasta respondendo mensagens repetitivas e agendando manualmente.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="p-8 bg-gray-50 rounded-3xl shadow-lg border border-gray-100 hover-lift scroll-reveal" style="animation-delay: 0.2s;">
+                    <i data-lucide="dollar-sign" class="w-8 h-8 text-brand-primary mb-4"></i>
+                    <h3 class="text-xl font-bold text-brand-dark mb-3">Aumento de Faturamento</h3>
+                    <p class="text-gray-600">Com a IARA trabalhando 24/7, você converte leads fora do horário comercial, aumentando sua taxa de agendamento.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="p-8 bg-gray-50 rounded-3xl shadow-lg border border-gray-100 hover-lift scroll-reveal" style="animation-delay: 0.4s;">
+                    <i data-lucide="shield-check" class="w-8 h-8 text-brand-primary mb-4"></i>
+                    <h3 class="text-xl font-bold text-brand-dark mb-3">Profissionalismo</h3>
+                    <p class="text-gray-600">Ofereça uma experiência de atendimento imediata e profissional, elevando a percepção de valor da sua clínica.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Planos Section -->
+    <section id="planos" class="py-24 px-4 sm:px-6 lg:px-8 bg-gray-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl sm:text-5xl font-bold text-brand-dark mb-4 tracking-tight">Planos Simples e Transparentes</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Sem taxas escondidas. Escolha o plano que melhor se adapta ao seu volume de atendimentos.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- Plano Mensal -->
+                <div class="p-10 bg-white rounded-3xl shadow-xl border border-gray-100 hover-lift scroll-reveal">
+                    <h3 class="text-2xl font-bold text-brand-dark mb-2">Plano Mensal</h3>
+                    <p class="text-gray-600 mb-6">Perfeito para começar e testar a eficiência da IARA.</p>
+                    <div class="text-5xl font-bold text-brand-primary mb-8">R$ 157<span class="text-xl font-medium text-gray-500">/mês</span></div>
+                    
+                    <ul class="space-y-3 mb-10">
+                        <li class="flex items-center gap-3 text-gray-700"><i data-lucide="check" class="w-5 h-5 text-brand-primary"></i> Atendimento IARA 24/7</li>
+                        <li class="flex items-center gap-3 text-gray-700"><i data-lucide="check" class="w-5 h-5 text-brand-primary"></i> Agenda Inteligente</li>
+                        <li class="flex items-center gap-3 text-gray-700"><i data-lucide="check" class="w-5 h-5 text-brand-primary"></i> Lembretes Automáticos</li>
+                        <li class="flex items-center gap-3 text-gray-700"><i data-lucide="check" class="w-5 h-5 text-brand-primary"></i> Relatórios Básicos</li>
+                    </ul>
+                    
+                    <button class="w-full bg-brand-gradient text-white py-3 rounded-full font-medium shadow-lg hover:-translate-y-0.5 transition-all duration-300 hover-lift">
+                        Começar com Mensal
+                    </button>
+                </div>
+
+                <!-- Plano Anual -->
+                <div class="relative p-10 bg-brand-dark text-white rounded-3xl shadow-2xl border-4 border-brand-primary hover-lift scroll-reveal" style="animation-delay: 0.2s;">
+                    <div class="absolute top-0 right-0 -mt-4 -mr-4 bg-brand-primary text-white text-xs font-bold px-4 py-1.5 rounded-full shadow-lg">
+                        MAIS ESCOLHIDO
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Plano Anual</h3>
+                    <p class="text-gray-300 mb-6">Economize 2 meses e tenha suporte prioritário.</p>
+                    <div class="text-5xl font-bold text-brand-lavender mb-8">R$ 130<span class="text-xl font-medium text-gray-400">/mês</span></div>
+                    
+                    <ul class="space-y-3 mb-10">
+                        <li class="flex items-center gap-3 text-gray-200"><i data-lucide="check" class="w-5 h-5 text-brand-lavender"></i> **Tudo do Plano Mensal**</li>
+                        <li class="flex items-center gap-3 text-gray-200"><i data-lucide="check" class="w-5 h-5 text-brand-lavender"></i> **2 Meses Grátis** (Economia de R$ 314)</li>
+                        <li class="flex items-center gap-3 text-gray-200"><i data-lucide="check" class="w-5 h-5 text-brand-lavender"></i> Suporte Prioritário</li>
+                        <li class="flex items-center gap-3 text-gray-200"><i data-lucide="check" class="w-5 h-5 text-brand-lavender"></i> Consultoria de Estratégia</li>
+                    </ul>
+                    
+                    <button class="w-full bg-brand-lavender text-brand-dark py-3 rounded-full font-bold shadow-lg hover:-translate-y-0.5 transition-all duration-300 hover-lift">
+                        Assinar Plano Anual
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Final -->
+    <section class="py-24 px-4 sm:px-6 lg:px-8 bg-brand-gradient">
+        <div class="max-w-4xl mx-auto text-center text-white scroll-reveal">
+            <h2 class="text-4xl sm:text-5xl font-bold mb-4 tracking-tight">Pronta para Liberar Seu Tempo?</h2>
+            <p class="text-xl font-light mb-10">Ative seus 15 dias grátis e veja a IARA em ação na sua clínica.</p>
+            
+            <button class="bg-white text-brand-primary px-10 py-4 rounded-full font-bold shadow-2xl shadow-black/20 hover:-translate-y-0.5 transition-all duration-300 text-lg hover-lift">
+                Começar Agora
+                <i data-lucide="arrow-right" class="ml-2 w-5 h-5 inline"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-4 sm:px-6 lg:px-8 bg-brand-dark text-gray-400">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-8">
+            <div>
+                <div class="flex items-center gap-3 group cursor-pointer mb-4">
+                    <div class="w-8 h-8 rounded-xl bg-brand-gradient flex items-center justify-center text-white font-bold text-lg shadow-md">
+                        E
+                    </div>
+                    <span class="font-bold text-xl tracking-tight text-white leading-none">Elevare</span>
+                </div>
+                <p class="text-sm">Tecnologia que eleva o padrão de atendimento da sua clínica de estética.</p>
+            </div>
+            
+            <div>
+                <h4 class="text-lg font-semibold text-white mb-4">Empresa</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#iara" class="hover:text-brand-primary transition-colors">Sobre IARA</a></li>
+                    <li><a href="#beneficios" class="hover:text-brand-primary transition-colors">Benefícios</a></li>
+                    <li><a href="#planos" class="hover:text-brand-primary transition-colors">Planos</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h4 class="text-lg font-semibold text-white mb-4">Suporte</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#" class="hover:text-brand-primary transition-colors">FAQ</a></li>
+                    <li><a href="#" class="hover:text-brand-primary transition-colors">Contato</a></li>
+                    <li><a href="#" class="hover:text-brand-primary transition-colors">Termos de Uso</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h4 class="text-lg font-semibold text-white mb-4">Fale Conosco</h4>
+                <p class="text-sm">contato@elevare.com</p>
+                <p class="text-sm mt-2">Segunda a Sexta, 9h às 18h</p>
+            </div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto border-t border-gray-700 mt-8 pt-8 text-center text-sm text-gray-500">
+            &copy; 2025 Elevare. Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
